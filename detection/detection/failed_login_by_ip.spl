@@ -1,1 +1,4 @@
-queries/failed_login_by_ip.spl
+index="auth_logs" "Failed password"
+| rex "from (?<src_ip>\d{1,3}(?:\.\d{1,3}){3})"
+| stats count by src_ip
+| sort - count
