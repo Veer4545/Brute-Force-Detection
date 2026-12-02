@@ -1,41 +1,38 @@
-# Brute Force Attack Detection
+# Brute Force Attack Detection Using Splunk
 
 ## Project Overview
-This project focuses on identifying and analyzing repeated failed login attempts to detect potential brute-force attacks.
+This project focuses on detecting SSH brute force login attempts using Splunk.
 
-## Objective
-- Identify suspicious login activity.
-- Detect repeated authentication failures.
-- Analyze security logs.
-- Understand brute-force attack indicators.
-- Improve security monitoring and incident detection.
+## Domain
+SOC (Security Operations Center)
 
-## Tools & Technologies
-- Windows Event Logs
-- Linux Logs
-- SIEM Concepts
-- Log Analysis
-- Cybersecurity Fundamentals
+## Tools Used
+- Splunk
+- Linux
 
-## Detection Approach
-1. Collect authentication logs.
-2. Identify repeated failed login attempts.
-3. Analyze source IPs and timestamps.
-4. Identify suspicious login patterns.
-5. Document findings and recommend remediation.
+## Log Source
+`/var/log/auth.log`
 
-## Security Recommendations
+## Splunk Index
+`auth_logs`
+
+## Project Objectives
+- Monitor Linux SSH authentication logs.
+- Identify failed password attempts.
+- Search successful password logins.
+- Count failed login attempts by host.
+- Visualize failed login attempts over time.
+
+## Findings
+- Failed login attempts: 20
+- Source IP: `10.10.10.4`
+- Successful login: 1
+- Failed attempts occurred within one 5-minute time bucket.
+
+## Prevention
+- Use strong passwords.
 - Enable Multi-Factor Authentication (MFA).
-- Use account lockout policies.
+- Restrict SSH access.
 - Monitor failed login attempts.
-- Implement strong password policies.
-- Review suspicious authentication activity.
+- Investigate suspicious login activity.
 
-## Learning Outcomes
-- Understanding authentication logs.
-- Identifying suspicious login patterns.
-- Developing SOC Analyst investigation skills.
-- Practicing security monitoring and incident analysis.
-
-## Disclaimer
-This project is intended for educational purposes and defensive security monitoring.
